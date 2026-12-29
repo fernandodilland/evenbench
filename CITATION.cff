@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: evenbench
+abstract: "Fair performance comparisons of functions, data types, databases and services, with a verdict only when the data supports it"
+type: software
+authors:
+  - given-names: Fernando
+    family-names: Dilland
+    website: https://fernandodilland.com
+repository-code: https://github.com/fernandodilland/evenbench
+license: MIT
+version: 1.0.0
+date-released: "2026-12-29"

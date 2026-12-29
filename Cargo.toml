@@ -1,0 +1,48 @@
+[package]
+name = "evenbench"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Fair performance comparisons of functions, data types, databases and services, with a verdict only when the data supports it"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/evenbench"
+documentation = "https://docs.rs/evenbench"
+readme = "README.md"
+keywords = ["benchmark", "performance", "comparison", "latency", "async"]
+categories = ["development-tools::profiling", "development-tools::testing"]
+exclude = [".github/", "docs/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = []
+## `LoadTest`: latency at a constant rate of requests. Needs a Tokio runtime.
+load = ["dep:tokio"]
+## `Serialize` for `Report`.
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+tokio = { version = "1", features = ["rt", "sync", "time"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+
+[[test]]
+name = "load"
+required-features = ["load"]
+
+[[test]]
+name = "report"
+required-features = ["serde"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
