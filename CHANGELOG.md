@@ -12,7 +12,7 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- The README says that `slower` can be within the margin, that the control does not show the effect of the place in memory, that the default seed is always the same, and that the warning of a busy machine is only for Linux.
+- The README and the documentation of `Verdict` say that the real difference can be smaller than the margin. The README also says that the control does not show the effect of the place in memory, that the default seed is always the same, and that the warning of a busy machine is only for Linux.
 
 ## [1.0.0] - 2026-12-29
 

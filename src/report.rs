@@ -77,9 +77,13 @@ pub struct Latency {
 pub enum Verdict {
     /// It is what the others are compared with.
     Baseline,
-    /// It is faster, by more than the noise and the margin.
+    /// It is faster: the whole interval is below 1, and the ratio is beyond the noise and
+    /// the margin. The real difference can be smaller than the margin, unless the whole
+    /// interval is beyond it.
     Faster,
-    /// It is slower, by more than the noise and the margin.
+    /// It is slower: the whole interval is above 1, and the ratio is beyond the noise and
+    /// the margin. The real difference can be smaller than the margin, unless the whole
+    /// interval is beyond it.
     Slower,
     /// If there is a difference, it is smaller than the margin.
     Equivalent,
