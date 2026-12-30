@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/evenbench?style=social&logo=rust)](https://crates.io/crates/evenbench)
 [![docs.rs](https://img.shields.io/docsrs/evenbench?style=social&logo=docsdotrs)](https://docs.rs/evenbench)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/evenbench/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/evenbench/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807522-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807522)
 
 Comparaciones de rendimiento justas entre funciones, tipos de datos, bases de
 datos y servicios, con un veredicto solo cuando los datos lo respaldan.
@@ -80,8 +81,8 @@ que una alternativa tarda más de 1.1 veces lo que tarda la primera.
   de antemano.
 - **Sin esperas ocultas.** `LoadTest` envía cada petición cuando le toca, aunque
   las anteriores no hayan terminado, y cuenta la latencia desde ese momento.
-- **Advertencias** cuando la máquina está ocupada, el código no está optimizado o
-  el resultado cambia a lo largo de las rondas.
+- **Advertencias** cuando la máquina está ocupada (solo en Linux), el código no
+  está optimizado o el resultado cambia a lo largo de las rondas.
 
 El método se conoce como
 [randomised multiple interleaved trials](https://doi.org/10.1145/3030207.3030229).
@@ -93,12 +94,30 @@ máquina que se va volviendo más lenta. A lo largo de 2,000 comparaciones de cu
 alternativas idénticas, menos del 5% da una diferencia falsa. A lo largo
 de 500 comparaciones con diferencias del 5%, más del 95% las encuentra todas.
 
+## Artículo
+
+La demostración de que los intervalos valen con cualquier ruido que no dependa
+del orden, y cada cuánto dan diferencias falsas otros órdenes, están en un
+preprint de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["False Differences in Performance Comparisons: Run Order, Paired Intervals and a Control Arm"](https://doi.org/10.5281/zenodo.25807522), 2026 (en inglés).
+
+Para citar el artículo o esta librería, usa [CITATION.cff](../CITATION.cff).
+
 ## Antes de usar el resultado
 
 - **Se refiere a estas entradas y a esta máquina.** Usa datos que se parezcan a
   los tuyos.
 - **Las alternativas deben hacer lo mismo.** Una consulta que devuelve menos filas
   no es más rápida.
+- **`Slower` no quiere decir más lenta que el margen.** Solo se compara con él
+  la estimación. Con una diferencia real del 1%, igual al margen por defecto,
+  cerca de la mitad de las comparaciones dicen `Slower`. Para afirmar que lo
+  supera, todo el intervalo debe quedar más allá del margen.
+- **El lugar en la memoria también cuenta**, y el control no lo muestra. En 875
+  comparaciones entre copias de la misma función, 227 dieron una diferencia, y
+  una copia tardó hasta 2.07 veces lo que la primera.
+- **El orden se repite** si la semilla es la misma, y por defecto siempre es 0.
+  Cuando repitas una comparación, cámbiala con `seed`.
 - **`Inconclusive` es un resultado.** Mide durante más tiempo o en una máquina
   menos ocupada, o acepta que la diferencia es demasiado pequeña para notarse.
 - **No mide la memoria.**

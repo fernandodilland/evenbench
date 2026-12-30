@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: If you use this software, please cite it as below.
+message: If you use this software, please cite both the article from preferred-citation and the software itself.
 title: evenbench
 abstract: "Fair performance comparisons of functions, data types, databases and services, with a verdict only when the data supports it"
 type: software
@@ -7,7 +7,24 @@ authors:
   - given-names: Fernando
     family-names: Dilland
     website: https://fernandodilland.com
+    orcid: https://orcid.org/0009-0009-4639-2082
 repository-code: https://github.com/fernandodilland/evenbench
 license: MIT
 version: 1.0.0
 date-released: "2026-12-29"
+preferred-citation:
+  type: generic
+  title: "False Differences in Performance Comparisons: Run Order, Paired Intervals and a Control Arm"
+  authors:
+    - given-names: Fernando
+      family-names: Dilland
+      orcid: https://orcid.org/0009-0009-4639-2082
+  doi: 10.5281/zenodo.25807522
+  url: https://zenodo.org/records/25807522
+  year: 2026
+  month: 12
+  date-published: "2026-12-30"
+  publisher:
+    name: Zenodo
+  status: preprint
+  license: CC-BY-4.0

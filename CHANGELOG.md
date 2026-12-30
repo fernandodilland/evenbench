@@ -6,6 +6,14 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The paper with the proofs and the tests, in the README and in `CITATION.cff`.
+
+### Changed
+
+- The README says that `slower` can be within the margin, that the control does not show the effect of the place in memory, that the default seed is always the same, and that the warning of a busy machine is only for Linux.
+
 ## [1.0.0] - 2026-12-29
 
 First release.

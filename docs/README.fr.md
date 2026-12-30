@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/evenbench?style=social&logo=rust)](https://crates.io/crates/evenbench)
 [![docs.rs](https://img.shields.io/docsrs/evenbench?style=social&logo=docsdotrs)](https://docs.rs/evenbench)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/evenbench/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/evenbench/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807522-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807522)
 
 Des comparaisons de performances équitables entre fonctions, types de données,
 bases de données et services, avec un verdict uniquement lorsque les données le
@@ -82,8 +83,8 @@ montrent qu'une variante prend plus de 1.1 fois le temps de la première.
 - **Aucune attente cachée.** `LoadTest` envoie chaque requête à l'heure prévue,
   même si les précédentes ne sont pas terminées, et compte la latence à partir de
   cet instant.
-- **Des avertissements** lorsque la machine est occupée, que le code n'est pas
-  optimisé ou que le résultat évolue au fil des tours.
+- **Des avertissements** lorsque la machine est occupée (seulement sous Linux),
+  que le code n'est pas optimisé ou que le résultat évolue au fil des tours.
 
 La méthode est connue sous le nom de
 [randomised multiple interleaved trials](https://doi.org/10.1145/3030207.3030229).
@@ -95,12 +96,30 @@ courantes et une machine qui ralentit. Sur 2 000 comparaisons de quatre varian
 identiques, moins de 5% donnent une fausse différence. Sur 500 comparaisons
 comportant des différences de 5%, plus de 95% les trouvent toutes.
 
+## Article
+
+La démonstration que les intervalles restent valables avec tout bruit qui ne
+dépend pas de l'ordre, et la fréquence à laquelle d'autres ordres donnent de
+fausses différences, se trouvent dans une prépublication de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082) : ["False Differences in Performance Comparisons: Run Order, Paired Intervals and a Control Arm"](https://doi.org/10.5281/zenodo.25807522), 2026 (en anglais).
+
+Pour citer l'article ou ce crate, utilisez [CITATION.cff](../CITATION.cff).
+
 ## Avant d'utiliser le résultat
 
 - **Il porte sur ces entrées et sur cette machine.** Utilisez des données qui
   ressemblent aux vôtres.
 - **Les variantes doivent faire la même chose.** Une requête qui renvoie moins de
   lignes n'est pas plus rapide.
+- **`Slower` ne veut pas dire plus lent que la marge.** Seule l'estimation lui
+  est comparée. Avec une différence réelle de 1%, égale à la marge par défaut,
+  environ la moitié des comparaisons disent `Slower`. Pour affirmer qu'elle
+  dépasse la marge, l'intervalle entier doit se trouver au-delà.
+- **La place en mémoire compte aussi**, et le témoin ne le montre pas. Sur 875
+  comparaisons entre des copies de la même fonction, 227 ont donné une
+  différence, et une copie a pris jusqu'à 2,07 fois le temps de la première.
+- **L'ordre se répète** si la graine est la même, et par défaut elle vaut
+  toujours 0. Quand vous répétez une comparaison, changez-la avec `seed`.
 - **`Inconclusive` est un résultat.** Mesurez plus longtemps ou sur une machine
   plus calme, ou acceptez que la différence soit trop faible pour être perçue.
 - **Il ne mesure pas la mémoire.**

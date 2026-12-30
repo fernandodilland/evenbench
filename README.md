@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/evenbench?style=social&logo=rust)](https://crates.io/crates/evenbench)
 [![docs.rs](https://img.shields.io/docsrs/evenbench?style=social&logo=docsdotrs)](https://docs.rs/evenbench)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/evenbench/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/evenbench/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807522-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807522)
 
 Fair performance comparisons of functions, data types, databases and services, with
 a verdict only when the data supports it.
@@ -79,8 +80,8 @@ arm takes more than 1.1 times as long as the first one.
   beforehand.
 - **No hidden waiting.** `LoadTest` sends each request when it is due, even if the
   previous ones have not finished, and counts the latency from that moment.
-- **Warnings** when the machine is busy, the code is not optimised or the result
-  changes over the rounds.
+- **Warnings** when the machine is busy (only on Linux), the code is not
+  optimised or the result changes over the rounds.
 
 The method is known as
 [randomised multiple interleaved trials](https://doi.org/10.1145/3030207.3030229).
@@ -92,10 +93,27 @@ that gets slower. Over 2,000 comparisons of four identical arms, fewer than 5% g
 false difference. Over 500 comparisons with differences of 5%, more than 95% find
 them all.
 
+## Paper
+
+The proof that the intervals hold for any noise that does not depend on the
+order, and how often other orders give false differences, are in a preprint by
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["False Differences in Performance Comparisons: Run Order, Paired Intervals and a Control Arm"](https://doi.org/10.5281/zenodo.25807522), 2026.
+
+To cite the paper or this crate, use [CITATION.cff](CITATION.cff).
+
 ## Before you use the result
 
 - **It is about these inputs and this machine.** Use data that resembles yours.
 - **The arms must do the same.** A query that returns fewer rows is not faster.
+- **`Slower` does not mean slower by more than the margin.** Only the estimate
+  is compared with it. With a true difference of 1%, the same as the default
+  margin, about half of the comparisons say `Slower`. To claim more than the
+  margin, the whole interval has to be beyond it.
+- **The place in memory also counts**, and the control does not show it. In 875
+  comparisons between copies of the same function, 227 gave a difference, and a
+  copy took up to 2.07 times as long as the first one.
+- **The order is repeated** if the seed is the same, and by default it is always
+  0. When you repeat a comparison, change it with `seed`.
 - **`Inconclusive` is a result.** Measure for longer or on a quieter machine, or
   accept that the difference is too small to notice.
 - **It does not measure memory.**

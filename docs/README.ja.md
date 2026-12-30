@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/evenbench?style=social&logo=rust)](https://crates.io/crates/evenbench)
 [![docs.rs](https://img.shields.io/docsrs/evenbench?style=social&logo=docsdotrs)](https://docs.rs/evenbench)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/evenbench/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/evenbench/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807522-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807522)
 
 関数、データ型、データベース、サービスのパフォーマンスを公平に比較します。判定を下すのは、データがそれを裏付ける場合だけです。
 
@@ -70,7 +71,7 @@ let report = AsyncComparison::new("session", |rng| format!("session:{}", rng.bel
 - **対照。** ベースラインは、別のアームであるかのようにも計測します。自分自身との差がどれだけ出るかが、ノイズです。
 - **誠実な統計。** 95% 区間は分布について何も仮定せず、アームが多いほど広くなります。ラウンド数は事前に決定します。
 - **隠れた待ち時間がない。** `LoadTest` は、前のリクエストが完了していなくても各リクエストを予定の時刻に送信し、その時刻からレイテンシを計測します。
-- **警告。** マシンがビジー状態のとき、コードが最適化されていないとき、ラウンドが進むにつれて結果が変化するときに警告します。
+- **警告。** マシンがビジー状態のとき（Linux のみ）、コードが最適化されていないとき、ラウンドが進むにつれて結果が変化するときに警告します。
 
 この手法は [randomised multiple interleaved trials](https://doi.org/10.1145/3030207.3030229) として知られています。
 
@@ -78,10 +79,19 @@ let report = AsyncComparison::new("session", |rng| format!("session:{}", rng.bel
 
 テストスイートでは、スパイク、よくある外乱、次第に遅くなるマシンを含む計測をシミュレーションします。同一の 4 つのアームを 2,000 回を超えて比較したところ、誤って差があると判定したのは 5% 未満です。5% の差がある比較を 500 回を超えて行ったところ、95% を超える割合ですべての差を検出しました。
 
+## 論文
+
+順序に依存しないどのようなノイズでも区間が成り立つことの証明と、ほかの順序ではどのくらいの頻度で誤った差が出るかは、[Fernando Dilland](https://orcid.org/0009-0009-4639-2082) のプレプリント ["False Differences in Performance Comparisons: Run Order, Paired Intervals and a Control Arm"](https://doi.org/10.5281/zenodo.25807522)（2026 年、英語）にまとめてあります。
+
+論文またはこのクレートを引用するときは、[CITATION.cff](../CITATION.cff) を使ってください。
+
 ## 結果を使う前に
 
 - **結果は、その入力とそのマシンに対するものです。** 実際のデータに近いデータを使ってください。
 - **各アームは同じ処理をする必要があります。** 返す行が少ないクエリは、速いとはいえません。
+- **`Slower` は、`margin` を超えて遅いという意味ではありません。** `margin` と比べるのは推定値だけです。真の差が `margin` の既定値と同じ 1% のとき、比較の約半数が `Slower` になります。`margin` を超えると主張するには、区間全体がその外側にある必要があります。
+- **メモリ上の位置も影響します**が、対照には現れません。同じ関数のコピーどうしを 875 回比較したところ、227 回で差があると判定され、あるコピーは最初のコピーの最大 2.07 倍の時間がかかりました。
+- **シードが同じなら順序も繰り返されます。** 既定値は常に 0 です。比較をやり直すときは、`seed` で変更してください。
 - **`Inconclusive` も結果の 1 つです。** 計測時間を長くするか、より静かなマシンで計測してください。あるいは、差は気付けないほど小さいと受け入れてください。
 - **メモリは計測しません。**
 

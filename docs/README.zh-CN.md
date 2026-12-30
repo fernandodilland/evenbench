@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/evenbench?style=social&logo=rust)](https://crates.io/crates/evenbench)
 [![docs.rs](https://img.shields.io/docsrs/evenbench?style=social&logo=docsdotrs)](https://docs.rs/evenbench)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/evenbench/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/evenbench/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807522-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807522)
 
 对函数、数据类型、数据库和服务进行公平的性能比较，只有数据支持时才给出结论。
 
@@ -70,7 +71,7 @@ let report = AsyncComparison::new("session", |rng| format!("session:{}", rng.bel
 - **对照组**。基准项还会被当作另一个候选项再测一次。它与自身看起来相差多少，就是噪声的大小。
 - **诚实的统计**。95% 区间不对分布做任何假设，并且候选项越多，区间越宽。轮数事先确定。
 - **没有隐藏的等待**。`LoadTest` 在每个请求到期时就发送它，即使之前的请求还没有完成，延迟也从那一刻开始计算。
-- **发出警告**：当机器繁忙、代码未经优化，或结果随轮次发生变化时。
+- **发出警告**：当机器繁忙（仅限 Linux）、代码未经优化，或结果随轮次发生变化时。
 
 这种方法称为[随机化多重交错试验（randomised multiple interleaved trials）](https://doi.org/10.1145/3030207.3030229)。
 
@@ -78,10 +79,19 @@ let report = AsyncComparison::new("session", |rng| format!("session:{}", rng.bel
 
 测试套件模拟带有尖峰、常见干扰以及机器逐渐变慢的测量数据。在超过 2,000 次对四个完全相同的候选项的比较中，报出虚假差异的不到 5%。在超过 500 次差异为 5% 的比较中，超过 95% 找出了全部差异。
 
+## 论文
+
+只要噪声不依赖于测量顺序，区间就成立，其证明以及其他顺序给出虚假差异的频率，见 [Fernando Dilland](https://orcid.org/0009-0009-4639-2082) 的预印本 ["False Differences in Performance Comparisons: Run Order, Paired Intervals and a Control Arm"](https://doi.org/10.5281/zenodo.25807522)（2026 年，英文）。
+
+引用论文或这个 crate 时，请使用 [CITATION.cff](../CITATION.cff)。
+
 ## 使用结果之前
 
 - **结果只针对这些输入和这台机器**。请使用与你的实际数据相似的数据。
 - **各候选项必须做同样的事**。返回行数更少的查询并不算更快。
+- **`Slower` 并不表示慢的幅度超过了 `margin`**。与 `margin` 比较的只是估计值。当真实差异为 1%（即 `margin` 的默认值）时，约有一半的比较会给出 `Slower`。要断言超过了 `margin`，整个区间都必须在它之外。
+- **在内存中的位置也有影响**，而对照组显示不出来。在同一函数的副本之间进行的 875 次比较中，有 227 次报出差异，某个副本的耗时最多达到第一个副本的 2.07 倍。
+- **种子相同，顺序就会重复**，而默认种子始终是 0。重复比较时，请用 `seed` 更换它。
 - **`Inconclusive`（无法定论）也是一种结果**。可以测量更长时间或换一台更空闲的机器，也可以接受这个差异小到无法察觉。
 - **它不测量内存**。
 

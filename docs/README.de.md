@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/evenbench?style=social&logo=rust)](https://crates.io/crates/evenbench)
 [![docs.rs](https://img.shields.io/docsrs/evenbench?style=social&logo=docsdotrs)](https://docs.rs/evenbench)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/evenbench/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/evenbench/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807522-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807522)
 
 Faire Performancevergleiche von Funktionen, Datentypen, Datenbanken und Diensten,
 mit einem Urteil nur dann, wenn die Daten es stützen.
@@ -82,8 +83,8 @@ zeigen, dass ein Arm mehr als 1.1-mal so lange braucht wie der erste.
 - **Kein verstecktes Warten.** `LoadTest` sendet jeden Request, wenn er fällig
   ist, auch wenn die vorherigen noch nicht fertig sind, und zählt die Latenz ab
   diesem Moment.
-- **Warnungen**, wenn die Maschine ausgelastet ist, der Code nicht optimiert ist
-  oder sich das Ergebnis über die Runden hinweg verändert.
+- **Warnungen**, wenn die Maschine ausgelastet ist (nur unter Linux), der Code
+  nicht optimiert ist oder sich das Ergebnis über die Runden hinweg verändert.
 
 Die Methode ist als
 [randomised multiple interleaved trials](https://doi.org/10.1145/3030207.3030229)
@@ -96,12 +97,32 @@ Maschine, die langsamer wird. Bei über 2.000 Vergleichen von vier identischen
 Armen liefern weniger als 5% einen falschen Unterschied. Bei über 500 Vergleichen
 mit Unterschieden von 5% finden mehr als 95% alle.
 
+## Artikel
+
+Der Beweis, dass die Intervalle bei jedem Rauschen gelten, das nicht von der
+Reihenfolge abhängt, und wie oft andere Reihenfolgen falsche Unterschiede
+liefern, stehen in einem Preprint von
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["False Differences in Performance Comparisons: Run Order, Paired Intervals and a Control Arm"](https://doi.org/10.5281/zenodo.25807522), 2026 (auf Englisch).
+
+Um den Artikel oder dieses Crate zu zitieren, verwende [CITATION.cff](../CITATION.cff).
+
 ## Bevor du das Ergebnis verwendest
 
 - **Es gilt für diese Eingaben und diese Maschine.** Verwende Daten, die deinen
   ähneln.
 - **Die Arme müssen dasselbe tun.** Eine Abfrage, die weniger Zeilen liefert, ist
   nicht schneller.
+- **`Slower` heißt nicht, dass der Unterschied größer als `margin` ist.** Nur
+  der Schätzwert wird damit verglichen. Bei einem wahren Unterschied von 1%, dem
+  voreingestellten Wert von `margin`, sagt etwa die Hälfte der Vergleiche
+  `Slower`. Damit der Unterschied sicher größer ist, muss das ganze Intervall
+  jenseits von `margin` liegen.
+- **Auch der Platz im Speicher zählt**, und die Kontrolle zeigt das nicht. Bei
+  875 Vergleichen zwischen Kopien derselben Funktion ergaben 227 einen
+  Unterschied, und eine Kopie brauchte bis zu 2,07-mal so lange wie die erste.
+- **Die Reihenfolge wiederholt sich**, wenn der Seed derselbe ist, und
+  voreingestellt ist er immer 0. Wenn du einen Vergleich wiederholst, ändere ihn
+  mit `seed`.
 - **`Inconclusive` ist ein Ergebnis.** Miss länger oder auf einer ruhigeren
   Maschine, oder akzeptiere, dass der Unterschied zu klein ist, um ihn zu
   bemerken.
