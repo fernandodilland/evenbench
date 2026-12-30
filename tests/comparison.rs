@@ -87,9 +87,11 @@ async fn asynchronous_operations() {
         tokio::time::sleep(Duration::from_millis(ms)).await;
         Ok::<_, Infallible>(ms)
     };
+    // Windows can wait up to 16 ms more. With shorter waits, that would be more noise than
+    // difference.
     let report = AsyncComparison::new("wait", |rng| rng.below(2))
-        .arm("short", async |extra: &u64| wait(1 + extra).await)
-        .arm("long", async |extra: &u64| wait(40 + extra).await)
+        .arm("short", async |extra: &u64| wait(20 + extra).await)
+        .arm("long", async |extra: &u64| wait(120 + extra).await)
         .reset(|| async { resets.set(resets.get() + 1) })
         .time_limit(Duration::from_millis(500))
         .rounds(20)
