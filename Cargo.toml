@@ -1,6 +1,6 @@
 [package]
 name = "evenbench"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Fair performance comparisons of functions, data types, databases and services, with a verdict only when the data supports it"
